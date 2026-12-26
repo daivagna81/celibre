@@ -2,6 +2,8 @@
 
 An independent luxury mechanical watchmaking experience built with semantic HTML, modern CSS, and vanilla JavaScript — zero frameworks, zero build step, and fully self-contained local assets.
 
+**Live site:** https://daivagna81.github.io/celibre/
+
 ![CALIBRE Carmine 38 in Golden Hour light](art/golden.webp)
 
 ## Highlights
