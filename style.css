@@ -47,8 +47,12 @@ em{font-weight:400;font-style:italic}
 .eyebrow,.dialogBar{font-size:12px;letter-spacing:.21em;text-transform:uppercase;font-weight:700}
 .eyebrow{display:flex;gap:17px;align-items:center}
 .eyebrow:before{content:'';width:36px;height:1px;background:currentColor;opacity:.7}
-.textLink{font-size:14px;line-height:1.6;border-bottom:1px solid color-mix(in srgb,currentColor 62%,transparent);padding:4px 0;transition:border-color .28s var(--ease),opacity .28s var(--ease)}
-.textLink:hover{border-color:transparent;opacity:.85}
+.textLink{position:relative;display:inline-block;font-size:14px;line-height:1.6;padding:4px 0;transition:opacity .28s var(--ease)}
+.textLink:before,.textLink:after{position:absolute;content:'';left:0;right:0;bottom:2px;height:1px;pointer-events:none}
+.textLink:before{background:currentColor;opacity:.26}
+.textLink:after{background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .38s var(--ease)}
+.textLink:hover:after,.textLink:focus-visible:after{transform:scaleX(1);transform-origin:left}
+.textLink:hover{opacity:.95}
 .button{display:inline-flex;min-height:54px;align-items:center;justify-content:center;gap:12px;letter-spacing:.02em;padding:13px 30px;font-size:14px;font-weight:700;transition:color .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease),transform .25s var(--ease)}
 .button:active:not(:disabled){transform:translateY(1px)}
 .button.light{background:var(--cream);color:#2d1410}
@@ -154,8 +158,10 @@ em{font-weight:400;font-style:italic}
 .wordmark svg{width:31px;height:31px}
 nav{display:flex;gap:clamp(27px,3.7vw,74px);position:absolute;left:50%;transform:translateX(-50%)}
 nav a,.openBag{font-size:14px;position:relative;padding:10px 0}
-nav a:after{position:absolute;content:'';height:1px;bottom:5px;left:0;right:0;background:currentColor;transform:scaleX(0);transform-origin:center;transition:transform .32s var(--ease)}
-nav a:hover:after,nav a[aria-current="location"]:after{transform:scaleX(1)}
+nav a{color:color-mix(in srgb,currentColor 82%,transparent);transition:color .28s var(--ease)}
+nav a:hover,nav a:focus-visible,nav a[aria-current="location"]{color:var(--cream)}
+nav a:after{position:absolute;content:'';height:1px;bottom:5px;left:0;right:0;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .38s var(--ease);pointer-events:none}
+nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1);transform-origin:left}
 .utilities,.openBag{display:flex;align-items:center;gap:11px}
 .openBag{min-height:44px;padding:6px 0;transition:opacity .25s}
 .openBag:hover{opacity:.82}
@@ -665,7 +671,7 @@ dialog .button{width:100%}
 .quantity span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 .totalRow{font-size:18px;padding-top:18px;margin-top:10px}
 .totalRow strong{font-variant-numeric:tabular-nums}
-#totals>.textLink{display:block;margin:14px auto 0}
+#totals>.textLink{display:block;width:fit-content;margin:14px auto 0}
 #bagItems>p{margin:12px 0 25px;color:var(--muted)}
 
 /* Ultra-wide Displays (1920px – 2560px+) */
@@ -826,9 +832,10 @@ dialog .button{width:100%}
   .winder .button{font-size:13px;padding-inline:13px}
 }
 
-/* Reduced Motion */
+/* Reduced Motion — suppress large motion/scroll reveals while keeping subtle hairline hover underlines */
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  nav a:after,.textLink:after{transition:transform .36s var(--ease)!important}
   .has-reveal .reveal{opacity:1;transform:none}
 }
 
