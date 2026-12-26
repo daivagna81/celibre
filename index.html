@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#180b0a">
+  <title>CALIBRE — Carmine 38 &amp; The Mechanical Collection</title>
+  <meta name="description" content="Explore the CALIBRE mechanical collection in live real time and changing light, inspect the 12-stratum 3D movement, and personalise six Men’s &amp; Women’s timepieces with custom engraving in the atelier.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CALIBRE — Carmine 38 &amp; The Mechanical Collection">
+  <meta property="og:description" content="Independent luxury mechanical watchmaking experience with live real-time sweeping hands, interactive Daylight-to-Midnight lighting, 12-part 3D calibre study, and custom engraved atelier.">
+  <meta property="og:image" content="art/golden.webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CALIBRE — Carmine 38 &amp; The Mechanical Collection">
+  <meta name="twitter:description" content="Live real-time mechanical watches, interactive lighting study, 12-part 3D calibre disassembly, and bespoke atelier customisation.">
+  <meta name="twitter:image" content="art/golden.webp">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="art/hero-carmine-golden.webp">
+  <link rel="stylesheet" href="style.css?v=1.0">
+  <script defer src="movement.js?v=1.0"></script>
+  <script defer src="exploded.js?v=1.0"></script>
+  <script defer src="calibre.js?v=1.0"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol viewBox="0 0 36 36" id="mark"><path d="M18 2 34 18 18 34 2 18ZM10 10l16 16m0-16L10 26" stroke="currentColor" stroke-width="2.1" fill="none"/></symbol>
+      <symbol viewBox="0 0 24 24" id="cross"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol viewBox="0 0 24 24" id="bag"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol viewBox="0 0 24 24" id="print"><path d="M7 8V3h10v5M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+      <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3M18 18l2.3 2.3M4 20l2.3-2.3M18 6l2.3-2.3"/></symbol>
+      <symbol id="dusk" viewBox="0 0 24 24"><path d="M1 15h22M4 18h16m-12 3h8M6 15a6 6 0 0 1 12 0M2 8l2 1.5M12 2v3m-6-.8 1.4 2.2M22 8l-2 1.5m-2-5.3-1.4 2.2"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 13A9 9 0 0 1 12 2Z"/><path d="M18.5 3v5M16 5.5h5"/></symbol>
+      <!-- Shaped masks isolate the case metal and curved leather ends independently. -->
+      <clipPath id="front-steel" clipPathUnits="objectBoundingBox">
+        <circle cx=".493" cy=".4815" r=".3235"/>
+        <path d="M.329 .106L.302 .115L.234 .278L.664 .278L.753 .273L.688 .115L.662 .106V.18H.329Z M.236 .685L.302 .871L.33 .88V.777H.661V.88L.688 .87L.75 .685Z M.797 .437H.855L.861 .483L.855 .535H.796Z"/>
+      </clipPath>
+      <clipPath id="rear-steel" clipPathUnits="objectBoundingBox">
+        <circle cx=".497" cy=".479" r=".336"/>
+        <path d="M.326 .073L.291 .09L.226 .273H.77L.705 .09L.67 .073V.16H.326Z M.224 .676L.292 .873L.327 .889V.793H.669V.889L.705 .875L.768 .676Z M.171 .421H.122L.112 .477L.121 .539H.171Z"/>
+      </clipPath>
+      <clipPath id="front-band" clipPathUnits="objectBoundingBox"><path d="M.337 0H.655L.660 .184Q.497 .125 .331 .184ZM.331 .792Q.493 .832 .660 .792L.655 1H.337Z"/></clipPath>
+      <clipPath id="rear-band" clipPathUnits="objectBoundingBox"><path d="M.326 0H.669L.670 .159Q.5 .121 .327 .159ZM.327 .802Q.496 .845 .668 .801L.669 1H.326Z"/></clipPath>
+      <!-- Petite Round (Vermeil 34) studio clip paths (separate union elements for zero overlap cutouts) -->
+      <clipPath id="vermeil-steel" clipPathUnits="objectBoundingBox">
+        <circle cx=".499" cy=".501" r=".270"/>
+        <path d="M.366 .190L.342 .198L.285 .345H.370Z"/>
+        <path d="M.634 .190L.658 .198L.715 .345H.630Z"/>
+        <path d="M.366 .814L.342 .806L.285 .655H.370Z"/>
+        <path d="M.634 .814L.658 .806L.715 .655H.630Z"/>
+        <path d="M.764 .464H.799L.803 .480V.524L.799 .540H.764Z"/>
+      </clipPath>
+      <clipPath id="vermeil-band" clipPathUnits="objectBoundingBox">
+        <path d="M.371 0H.629V.252Q.500 .220 .371 .252Z"/>
+        <path d="M.371 .752Q.500 .784 .629 .752V1H.371Z"/>
+      </clipPath>
+      <!-- Petite Rectangular (Soline 24) studio clip paths -->
+      <clipPath id="rect-front-steel" clipPathUnits="objectBoundingBox">
+        <path d="M.284 .218L.300 .200H.339V.258H.661V.200H.700L.716 .218V.784L.700 .802H.661V.742H.339V.802H.300L.284 .784Z"/>
+        <path d="M.714 .463H.745L.755 .478V.522L.745 .537H.714Z"/>
+      </clipPath>
+      <clipPath id="rect-rear-steel" clipPathUnits="objectBoundingBox">
+        <path d="M.284 .218L.300 .200H.339V.258H.661V.200H.700L.716 .218V.784L.700 .802H.661V.742H.339V.802H.300L.284 .784Z"/>
+        <path d="M.286 .463H.255L.245 .478V.522L.255 .537H.286Z"/>
+      </clipPath>
+      <clipPath id="rect-band" clipPathUnits="objectBoundingBox">
+        <path d="M.343 0H.657V.259H.343Z"/>
+        <path d="M.343 .741H.657V1H.343Z"/>
+      </clipPath>
+      <!-- Petite Cushion (Aurelia 29) studio clip paths (exact quadratic apexes + separate union lugs) -->
+      <clipPath id="cushion-front-steel" clipPathUnits="objectBoundingBox">
+        <path d="M.285 .238Q.500 .184 .715 .238Q.738 .246 .748 .270Q.838 .500 .748 .730Q.738 .754 .715 .762Q.500 .816 .285 .762Q.262 .754 .252 .730Q.162 .500 .252 .270Q.262 .246 .285 .238Z"/>
+        <path d="M.348 .151L.320 .159L.288 .245H.352Z"/>
+        <path d="M.652 .151L.680 .159L.712 .245H.648Z"/>
+        <path d="M.348 .855L.320 .847L.288 .755H.352Z"/>
+        <path d="M.652 .855L.680 .847L.712 .755H.648Z"/>
+        <path d="M.790 .458H.832L.835 .476V.524L.832 .542H.790Z"/>
+      </clipPath>
+      <clipPath id="cushion-rear-steel" clipPathUnits="objectBoundingBox">
+        <path d="M.285 .238Q.500 .184 .715 .238Q.738 .246 .748 .270Q.838 .500 .748 .730Q.738 .754 .715 .762Q.500 .816 .285 .762Q.262 .754 .252 .730Q.162 .500 .252 .270Q.262 .246 .285 .238Z"/>
+        <path d="M.348 .151L.320 .159L.288 .245H.352Z"/>
+        <path d="M.652 .151L.680 .159L.712 .245H.648Z"/>
+        <path d="M.348 .855L.320 .847L.288 .755H.352Z"/>
+        <path d="M.652 .855L.680 .847L.712 .755H.648Z"/>
+        <path d="M.210 .458H.168L.164 .476V.524L.168 .542H.210Z"/>
+      </clipPath>
+      <clipPath id="cushion-band" clipPathUnits="objectBoundingBox">
+        <path d="M.351 0H.649V.222Q.500 .198 .351 .222Z"/>
+        <path d="M.351 .778Q.500 .802 .649 .778V1H.351Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#atelier">Skip to the atelier</a>
+
+  <main>
+    <section id="watch" class="hero" data-hero-model="0" aria-labelledby="title">
+      <div class="scene" id="heroScene" aria-hidden="true">
+        <!-- Carmine 38: Full-bleed 3-lighting study with sub-pixel locked live mechanical hands -->
+        <div class="carmineStage" id="carmineStage">
+          <div class="carmineCanvas" id="carmineCanvas">
+            <img src="art/hero-carmine-golden.webp" width="1672" height="941" fetchpriority="high" decoding="sync" alt="">
+            <img src="art/hero-carmine-day.webp" id="dayView" width="1672" height="941" decoding="async" alt="">
+            <img src="art/hero-carmine-night.webp" id="nightView" width="1672" height="941" decoding="async" alt="">
+            <svg class="liveHands" id="carmineHands" viewBox="0 0 1672 941" aria-hidden="true">
+              <defs>
+                <filter id="heroHandShadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#080202" flood-opacity=".68"/>
+                </filter>
+                <filter id="lumeGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g transform="translate(1193.5 423.5) rotate(17.3)" filter="url(#heroHandShadow)">
+                <!-- Hour dauphine hand -->
+                <g id="carmineHour">
+                  <polygon class="handHi" points="0,24 -12,0 0,-158"/>
+                  <polygon class="handLo" points="0,24 12,0 0,-158"/>
+                  <polygon class="handLume" filter="url(#lumeGlow)" points="0,-24 -4.2,-36 0,-128 4.2,-36"/>
+                </g>
+                <!-- Minute dauphine hand -->
+                <g id="carmineMin">
+                  <polygon class="handHi" points="0,26 -9.5,0 0,-224"/>
+                  <polygon class="handLo" points="0,26 9.5,0 0,-224"/>
+                  <polygon class="handLume" filter="url(#lumeGlow)" points="0,-28 -3.2,-42 0,-188 3.2,-42"/>
+                </g>
+                <!-- Sweeping seconds hand (28,800 vph) -->
+                <g id="carmineSec">
+                  <polygon class="handSec" points="-2.4,60 2.4,60 1.2,-232 -1.2,-232"/>
+                  <circle class="handSecCap" cx="0" cy="0" r="6.2"/>
+                </g>
+                <!-- Machined center pinion cap -->
+                <circle class="pinionOuter" cx="0" cy="0" r="14.5"/>
+                <circle class="pinionMid" cx="0" cy="0" r="9.6"/>
+                <circle class="pinionBore" cx="0" cy="0" r="3.4"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Collection models (Nocturne 40, Meridian 41, Soline 24, Vermeil 34, Aurelia 29) -->
+        <div class="studioStage" id="studioStage" aria-hidden="true">
+          <div class="studioBack studioBackGolden"></div>
+          <div class="studioBack studioBackDay" id="studioDayBack"></div>
+          <div class="studioBack studioBackNight" id="studioNightBack"></div>
+          <div class="studioWatchBox">
+            <div class="studioWatchCanvas" id="studioWatchCanvas">
+              <img id="studioHeroImg" src="art/hero-nocturne.webp" width="1254" height="1254" decoding="async" alt="">
+              <svg class="liveHands" id="studioHands" viewBox="0 0 1254 1254" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <header>
+        <a class="wordmark" href="#watch"><svg aria-hidden="true"><use href="#mark"/></svg>CALIBRE</a>
+        <nav id="menu" aria-label="Primary">
+          <a href="#watch" aria-current="location">Timepiece</a>
+          <a href="#movement">Calibre</a>
+          <a href="#collection">Collection</a>
+          <a href="#atelier">Atelier</a>
+        </nav>
+        <div class="utilities">
+          <button type="button" class="openBag" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#bag"/></svg><span>Bag (<span class="count">0</span>)</span></button>
+          <button type="button" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><span></span><span></span></button>
+        </div>
+      </header>
+
+      <div class="heroCopy">
+        <p class="eyebrow" id="heroEyebrow">The automatic collection</p>
+        <h1 id="title">Carmine <em>38</em></h1>
+        <p class="lede" id="heroLede">A brushed steel case. An oxblood sunburst dial that changes with the light.</p>
+        <div class="actions">
+          <a href="#atelier" class="button light" id="heroPersonalise">Personalise yours</a>
+          <button type="button" class="textLink specsLink" aria-haspopup="dialog">Specifications</button>
+        </div>
+      </div>
+
+      <div class="lightControl" role="group" aria-label="Lighting">
+        <div class="lightScale">
+          <div class="ticks" aria-hidden="true"></div>
+          <div class="needle" aria-hidden="true"></div>
+          <input id="light" type="range" min="0" max="100" step="1" value="50" aria-label="Change the lighting" aria-valuetext="Golden hour (50%)">
+        </div>
+        <div class="lightLabels">
+          <button type="button" data-light="0" aria-pressed="false"><svg aria-hidden="true"><use href="#day"/></svg>Daylight</button>
+          <button type="button" data-light="50" aria-pressed="true"><svg aria-hidden="true"><use href="#dusk"/></svg>Golden hour</button>
+          <button type="button" data-light="100" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg>Midnight</button>
+        </div>
+      </div>
+
+      <div class="heroModels" role="group" aria-label="Switch featured watch model">
+        <div class="heroModelBtns" id="heroModelBtns"></div>
+      </div>
+    </section>
+
+    <section id="movement" class="anatomy" aria-labelledby="move-title">
+      <div class="anatomyTop reveal">
+        <div>
+          <p class="eyebrow">Calibre C38 · 12 assemblies</p>
+          <h2 id="move-title">Inside the <em>calibre.</em></h2>
+        </div>
+        <div class="calibreTopRight">
+          <p class="anatomyLead">Inspect all twelve structural strata in 3D or switch to the macro gear train—hold the winding control to charge the mainspring and power the entire mechanism live.</p>
+          <div class="calibreModes" role="tablist" aria-label="Calibre view mode">
+            <button type="button" role="tab" data-calibre-mode="exploded" aria-selected="true" aria-pressed="true">Exploded Assembly (12)</button>
+            <button type="button" role="tab" data-calibre-mode="train" aria-selected="false" aria-pressed="false">Gear Train Study</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="anatomyLayout reveal">
+        <div class="calibreStageWrap">
+          <!-- Mode 1: 12-stratum 3D Interactive Exploded Assembly -->
+          <div class="explodeViewport" data-mode-panel="exploded">
+            <div id="explodeStage" class="explodeStage" aria-label="Interactive 3D exploded watch assembly of 12 components. Drag to tilt viewing angle.">
+              <div class="explodeAxis" aria-hidden="true"></div>
+              <div id="explodeStack" class="explodeStack"></div>
+            </div>
+            <div class="explodeViewBar">
+              <div class="angleGroup" role="group" aria-label="Camera angle">
+                <button type="button" data-angle="iso" aria-pressed="true">Isometric</button>
+                <button type="button" data-angle="profile" aria-pressed="false">Side profile</button>
+                <button type="button" data-angle="top" aria-pressed="false">Top-down</button>
+              </div>
+              <p class="explodeHint">Drag timepiece to orbit · Double-click to reset</p>
+            </div>
+          </div>
+
+          <!-- Mode 2: Macro Illustrated Mechanical Gear Train -->
+          <div class="mechanismStage" data-mode-panel="train" hidden>
+            <div class="mechanism">
+              <svg id="works" viewBox="0 0 544 486" width="544" height="486" role="img" aria-label="Illustration of a mechanical watch movement with meshing gears, ruby jewels and an oscillating balance wheel"></svg>
+            </div>
+            <p class="explodeHint">Hold “Hold to wind” or press directly on the crown · Illustrated at accelerated speed</p>
+          </div>
+        </div>
+
+        <div class="anatomyPanel">
+          <!-- Shared Live Mainspring Winding Bar — powers BOTH the 3D Exploded Calibre and Macro Gear Train -->
+          <div class="sharedWinder">
+            <button type="button" class="button outline" id="wind"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 9h6v6H1M7 7l3-3h13l3 3v10l-3 3H10l-3-3ZM9 8h15M9 12h15M9 16h15"/></svg>Hold to wind</button>
+            <div class="power">
+              <span id="energyText">At rest</span>
+              <meter id="energy" min="0" max="100" value="0" aria-label="Illustrated power reserve"></meter>
+            </div>
+          </div>
+
+          <!-- Exploded Assembly Controls -->
+          <div class="modeControls" data-mode-panel="exploded">
+            <div class="explodeControls">
+              <div class="explodeBarHead">
+                <span>Separation</span>
+                <output id="explodePercent" for="explodeRange">78% separated</output>
+              </div>
+              <div class="explodeScale">
+                <div id="explodeTicks" class="ticks" aria-hidden="true"></div>
+                <div id="explodeNeedle" class="needle" aria-hidden="true"></div>
+                <input id="explodeRange" type="range" min="0" max="100" step="1" value="78" aria-label="Exploded view separation" aria-valuetext="78% exploded">
+              </div>
+              <div class="explodePresets" role="group" aria-label="Exploded view presets">
+                <button type="button" data-explode="0" aria-pressed="false">Assembled</button>
+                <button type="button" data-explode="55" aria-pressed="false">Inspect</button>
+                <button type="button" data-explode="100" aria-pressed="false">Exploded</button>
+              </div>
+              <div class="explodePlayback">
+                <button type="button" class="button outline" id="explodeAuto" aria-pressed="false">Animate</button>
+                <button type="button" class="button outline" id="explodeIsolate" aria-pressed="false">Isolate part</button>
+                <button type="button" class="textLink" id="explodeReset">Reset</button>
+              </div>
+            </div>
+
+            <article class="layerDetail" aria-live="polite">
+              <div class="layerDetailHead">
+                <span id="layerNum" class="layerNum">Component 09 of 12</span>
+                <div class="layerStepper">
+                  <button type="button" id="layerPrev" aria-label="Previous component">← Prev</button>
+                  <button type="button" id="layerNext" aria-label="Next component">Next →</button>
+                </div>
+              </div>
+              <h3 id="layerTitle">Mainspring Barrel &amp; Going Train</h3>
+              <p id="layerSpec" class="layerSpec"></p>
+              <p id="layerDesc" class="layerDesc"></p>
+            </article>
+
+            <div id="layerList" class="layerList" role="group" aria-label="All 12 watch components"></div>
+          </div>
+
+          <!-- Gear Train Study Specs & Notes -->
+          <div class="modeControls trainNotes" data-mode-panel="train" hidden>
+            <article class="layerDetail">
+              <span class="layerNum">Calibre C38 · Mechanical Study</span>
+              <h3>Wind the <em>movement.</em></h3>
+              <p class="layerDesc">With each turn of the crown, the coiled alloy mainspring tightens inside the 40-tooth barrel. As it unwinds, five interconnected gears transfer regulated torque to the oscillating balance wheel and hairspring.</p>
+            </article>
+            <dl class="trainSpecs">
+              <div><dt>Gear train ratios</dt><dd>40T · 24T · 30T · 16T · 32T</dd></div>
+              <div><dt>Frequency</dt><dd>28,800 vph (4 Hz)</dd></div>
+              <div><dt>Jewel bearings</dt><dd>21 synthetic rubies in chatons</dd></div>
+              <div><dt>Power reserve</dt><dd>46 hours (illustrated pace)</dd></div>
+            </dl>
+            <button type="button" class="textLink" id="toExplodedBtn">Inspect all 12 watch strata in 3D →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="collectionHead reveal">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="collection-title">Men’s &amp; Women’s <em>timepieces.</em></h2>
+        </div>
+        <p class="collectionNote">Round, petite rectangular, and cushion mechanical cases—each customisable across every dial, case finish, leather strap, and personal engraving in the atelier.</p>
+      </div>
+
+      <div class="collectionBar reveal">
+        <div class="genderPanels" role="tablist" aria-label="Collection sections">
+          <button type="button" class="genderPanel" role="tab" data-gender="all" aria-selected="true" aria-pressed="true">
+            <span class="gpTitle">All Timepieces</span>
+            <span class="gpMeta">6 references · Men’s &amp; Women’s</span>
+          </button>
+          <button type="button" class="genderPanel" role="tab" data-gender="men" aria-selected="false" aria-pressed="false">
+            <span class="gpTitle">Men’s Collection</span>
+            <span class="gpMeta">38 – 41 mm · Automatic mechanical</span>
+          </button>
+          <button type="button" class="genderPanel" role="tab" data-gender="women" aria-selected="false" aria-pressed="false">
+            <span class="gpTitle">Women’s Collection</span>
+            <span class="gpMeta">24 – 34 mm · Rectangular, round &amp; cushion</span>
+          </button>
+        </div>
+
+        <div class="shapeFilters" role="group" aria-label="Filter by case shape">
+          <button type="button" data-shape-filter="all" aria-pressed="true">All shapes</button>
+          <button type="button" data-shape-filter="round" aria-pressed="false">Round</button>
+          <button type="button" data-shape-filter="rect" aria-pressed="false">Rectangular</button>
+          <button type="button" data-shape-filter="cushion" aria-pressed="false">Cushion</button>
+        </div>
+      </div>
+
+      <div id="collectionGrid" class="modelGrid reveal" aria-live="polite"></div>
+    </section>
+
+    <section id="atelier" aria-labelledby="atelier-title">
+      <div class="preview">
+        <div id="product" class="product" data-clip="round">
+          <div class="view front">
+            <img src="art/front.webp" width="1254" height="1254" alt="CALIBRE watch dial and strap" loading="lazy" decoding="async">
+            <img src="art/front.webp" width="1254" height="1254" alt="" class="metal" loading="lazy" decoding="async">
+            <img src="art/front.webp" width="1254" height="1254" alt="" class="band" loading="lazy" decoding="async">
+            <img src="art/front.webp" width="1254" height="1254" alt="" class="dial" loading="lazy" decoding="async">
+          </div>
+          <div class="view back" aria-hidden="true">
+            <img src="art/back.webp" width="1254" height="1254" alt="Caseback with exhibition window and engraved plaque" loading="lazy" decoding="async">
+            <img src="art/back.webp" width="1254" height="1254" alt="" class="metal" loading="lazy" decoding="async">
+            <img src="art/back.webp" width="1254" height="1254" alt="" class="band" loading="lazy" decoding="async">
+            <img src="art/back.webp" width="1254" height="1254" alt="" class="wheel" loading="lazy" decoding="async">
+            <svg class="engravingLayer" viewBox="0 0 600 600" aria-hidden="true">
+              <defs><path id="plaque" d="M200 442 Q299 491 398 442" fill="none"/></defs>
+              <text text-anchor="middle" dominant-baseline="central"><textPath id="inscription" href="#plaque" startOffset="50%"></textPath></text>
+            </svg>
+            <svg class="rotorEngraving" viewBox="0 0 600 600" aria-hidden="true">
+              <text id="rotorInscription" x="299" y="374" text-anchor="middle" dominant-baseline="central"></text>
+            </svg>
+          </div>
+        </div>
+        <div class="views" role="group" aria-label="Watch view">
+          <button type="button" data-side="front" aria-pressed="true">Dial</button><button type="button" data-side="back" aria-pressed="false">Caseback</button>
+        </div>
+      </div>
+
+      <div class="config reveal">
+        <p class="eyebrow">The atelier</p>
+        <h2 id="atelier-title">Carmine <em>38</em></h2>
+        <div class="configSummary">
+          <span><span id="atelierSpecLine">Automatic &nbsp;/&nbsp; 38 mm</span> &nbsp;/&nbsp; <span class="refTag" id="liveRef">CM38-OX-ST-CL</span></span>
+          <button type="button" class="textLink specsLink" aria-haspopup="dialog">Specifications</button>
+        </div>
+
+        <div id="modelPicker" class="modelPicker" role="group" aria-label="Watch model"></div>
+
+        <form id="custom">
+          <div id="options"></div>
+          <div class="message">
+            <label id="engravingLabel" for="engraving">Personal engraving <span id="engraveCostLabel">Optional · +₹4,999</span></label>
+            <div class="engravePlace" role="group" aria-label="Engraving placement">
+              <button type="button" data-engrave-place="plaque" aria-pressed="true">Lower only</button>
+              <button type="button" data-engrave-place="rotor" aria-pressed="false" id="rotorPlaceBtn">Upper only</button>
+              <button type="button" data-engrave-place="both" aria-pressed="false">Both</button>
+            </div>
+            <div class="inscribe" id="plaqueField">
+              <span class="fieldTag" id="plaqueTag" hidden>Lower</span>
+              <input id="engraving" maxlength="16" type="text" placeholder="Lower plaque initials or date (e.g. 27/12/2026)" aria-label="Lower plaque engraving" autocomplete="off">
+              <output for="engraving" id="length">0 / 16</output>
+            </div>
+            <div class="inscribe rotorField" id="rotorField" hidden>
+              <span class="fieldTag" id="rotorTag" hidden>Upper</span>
+              <textarea id="rotorEngravingInput" rows="3" maxlength="100" placeholder="Custom message or date&#10;Press Enter for new lines · Space to nudge position" aria-label="Upper rotor custom engraving" autocomplete="off"></textarea>
+              <output for="rotorEngravingInput" id="rotorLength">0 / 100</output>
+            </div>
+            <p class="engraveHint" id="rotorHint" hidden>Straight horizontal · italic engraved serif · up to 5 lines · use spaces to shift alignment</p>
+            <div class="proof" data-clip="round" data-proof-zone="plaque" aria-hidden="true">
+              <img src="art/back.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+              <svg class="engravingLayer" viewBox="0 0 600 600">
+                <defs><path id="proof-plaque" d="M200 442 Q299 491 398 442" fill="none"/></defs>
+                <text text-anchor="middle" dominant-baseline="central"><textPath id="detail" href="#proof-plaque" startOffset="50%"></textPath></text>
+              </svg>
+              <svg class="rotorEngraving" viewBox="0 0 600 600">
+                <text id="proofRotorDetail" x="299" y="374" text-anchor="middle" dominant-baseline="central"></text>
+              </svg>
+            </div>
+          </div>
+          <div class="purchase">
+            <strong id="price" aria-live="polite"></strong>
+            <button class="button dark" type="submit" id="add">Add to bag</button>
+          </div>
+          <div class="atelierSecondary">
+            <button type="button" class="textLink" id="saveDesign" aria-haspopup="dialog">Save my design</button>
+            <button type="button" class="textLink" id="cancelEdit" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="#watch"><svg aria-hidden="true"><use href="#mark"/></svg>CALIBRE</a>
+    <small>Independent portfolio concept. All prices and specifications are illustrative.</small>
+    <a href="#watch" class="textLink">Back to top</a>
+  </footer>
+
+  <dialog id="specs" aria-labelledby="specTitle">
+    <div class="dialogBar"><span>Technical details</span><button type="button" class="close" aria-label="Close specifications"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <h2 id="specTitle" tabindex="-1">Carmine <em>38</em></h2>
+    <dl>
+      <div><dt>Reference</dt><dd id="refSpec" class="refValue">CM38-OX-ST-CL</dd></div>
+      <div><dt>Diameter</dt><dd id="diaSpec">38 mm</dd></div>
+      <div><dt>Thickness</dt><dd id="thickSpec">9.8 mm</dd></div>
+      <div><dt>Lug to lug</dt><dd id="lugSpec">45 mm</dd></div>
+      <div><dt>Case</dt><dd id="caseSpec">Brushed Steel</dd></div>
+      <div><dt>Dial</dt><dd id="dialSpec">Oxblood sunburst</dd></div>
+      <div><dt>Movement</dt><dd id="moveSpec">Automatic, hand-windable</dd></div>
+      <div><dt>Power reserve</dt><dd id="resSpec">46 hours</dd></div>
+      <div><dt>Crystal</dt><dd>Domed sapphire</dd></div>
+      <div><dt>Strap</dt><dd id="strapSpec">Claret leather, 20 mm</dd></div>
+    </dl>
+    <small>Specifications for a fictional timepiece.</small>
+    <a class="button dark" href="#atelier">Go to atelier</a>
+  </dialog>
+
+  <dialog id="certificate" aria-labelledby="certTitle">
+    <div class="dialogBar">
+      <span>Specification card</span>
+      <button type="button" class="close" aria-label="Close specification card"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+
+    <article class="certSheet" aria-label="Personalised CALIBRE watch specification card">
+      <div class="certFrame">
+        <header class="certHead">
+          <div class="certBrand">
+            <svg aria-hidden="true"><use href="#mark"/></svg>
+            <span>CALIBRE</span>
+          </div>
+          <div class="certMeta">
+            <span class="certDocLabel">Atelier work order</span>
+            <strong id="certRef" class="refValue">CM38-OX-ST-CL</strong>
+          </div>
+        </header>
+
+        <div class="certTitleRow">
+          <h2 id="certTitle" tabindex="-1">Carmine <em>38</em></h2>
+          <span class="certSub" id="certSub">Automatic &nbsp;/&nbsp; 38 mm</span>
+        </div>
+
+        <div class="certViews">
+          <figure class="certFigure">
+            <div class="product certWatch" id="certFront" data-clip="round">
+              <div class="view front">
+                <img src="art/front.webp" width="1254" height="1254" alt="Customised CALIBRE front dial">
+                <img src="art/front.webp" width="1254" height="1254" alt="" class="metal">
+                <img src="art/front.webp" width="1254" height="1254" alt="" class="band">
+                <img src="art/front.webp" width="1254" height="1254" alt="" class="dial">
+              </div>
+            </div>
+            <figcaption>Dial</figcaption>
+          </figure>
+
+          <figure class="certFigure">
+            <div class="product certWatch" id="certBack" data-clip="round">
+              <div class="view back">
+                <img src="art/back.webp" width="1254" height="1254" alt="Customised CALIBRE caseback">
+                <img src="art/back.webp" width="1254" height="1254" alt="" class="metal">
+                <img src="art/back.webp" width="1254" height="1254" alt="" class="band">
+                <img src="art/back.webp" width="1254" height="1254" alt="" class="wheel">
+                <svg class="engravingLayer" viewBox="0 0 600 600" aria-hidden="true">
+                  <defs><path id="cert-plaque" d="M200 442 Q299 491 398 442" fill="none"/></defs>
+                  <text text-anchor="middle" dominant-baseline="central"><textPath id="cert-inscription" href="#cert-plaque" startOffset="50%"></textPath></text>
+                </svg>
+                <svg class="rotorEngraving" viewBox="0 0 600 600" aria-hidden="true">
+                  <text id="cert-rotor-inscription" x="299" y="374" text-anchor="middle" dominant-baseline="central"></text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>Caseback</figcaption>
+          </figure>
+        </div>
+
+        <hr class="certRule">
+
+        <dl class="certSpecs">
+          <div><dt>Dial</dt><dd id="certDial"></dd></div>
+          <div><dt>Case</dt><dd id="certCase"></dd></div>
+          <div><dt>Strap</dt><dd id="certStrap"></dd></div>
+          <div><dt>Movement</dt><dd id="certMovement">Automatic, hand-windable · 46 h</dd></div>
+          <div><dt>Dimensions</dt><dd id="certDims">38 mm × 9.8 mm · Domed sapphire</dd></div>
+          <div id="certEngravingRow" hidden><dt id="certEngravingLabel">Personal engraving</dt><dd id="certEngraving"></dd></div>
+          <div id="certRotorRow" hidden><dt id="certRotorLabel">Rotor engraving</dt><dd id="certRotorEngraving"></dd></div>
+        </dl>
+
+        <div class="certTotal">
+          <div>
+            <span>Atelier price</span>
+            <span id="certFinishNote" class="certFinishNote" hidden></span>
+          </div>
+          <strong id="certPrice"></strong>
+        </div>
+
+        <footer class="certFoot">
+          <span id="certFootModel">CALIBRE &nbsp;·&nbsp; Carmine 38</span>
+          <span>Portfolio concept</span>
+        </footer>
+      </div>
+    </article>
+
+    <div class="certActions">
+      <button type="button" class="button dark" id="printCard"><svg aria-hidden="true"><use href="#print"/></svg>Print or save PDF</button>
+      <button type="button" class="textLink" id="closeCert">Return to atelier</button>
+    </div>
+  </dialog>
+
+  <dialog id="bagPanel" aria-labelledby="bagTitle">
+    <div class="dialogBar"><span>CALIBRE</span><button type="button" class="close" aria-label="Close bag"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <h2 id="bagTitle" tabindex="-1">Your bag</h2>
+    <div id="bagItems"></div>
+    <div id="totals"></div>
+  </dialog>
+
+  <div id="announcement" class="sr" aria-live="polite"></div>
+</body>
+</html>

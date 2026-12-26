@@ -1,0 +1,17 @@
+# Local archives & development briefs (kept off public site)
+*.zip
+Calibre-Antigravity.md
+
+# Original static-hand hero backups superseded by live handless hero-carmine-*.webp
+# (art/golden.webp is intentionally kept for Open Graph / social preview cards)
+art/day.webp
+art/night.webp
+
+# OS, editor & tooling files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
